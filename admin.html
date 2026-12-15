@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Skardu Travelers &amp; Tours</title>
+<link rel="icon" href="images/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root {
+  --snow: #F3F6F7; --paper: #fff; --indus: #0E2F3D; --indus-2: #174253;
+  --apricot: #F2A541; --apricot-dark: #E08E22; --walnut: #6B3F2A;
+  --line: #D2DFE4; --muted: #45606E; --red: #B3261E; --green: #2E7D4F;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--snow); color: var(--indus); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: .01em; margin: 0; line-height: 1.05; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--apricot); outline-offset: 2px; }
+
+.top { background: var(--indus); color: #fff; padding: 14px clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 20; }
+.top .brand { font-family: var(--display); font-size: 26px; font-weight: 800; }
+.top .brand small { display: block; font-family: var(--body); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--apricot); font-weight: 700; }
+.top .spacer { flex: 1; }
+.top a, .top button { color: #fff; }
+.who { font-size: 14px; opacity: .8; }
+
+main { max-width: 1080px; margin: 0 auto; padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 40px) 80px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; font-weight: 700; cursor: pointer; text-decoration: none; transition: background .2s, transform .15s; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--apricot); color: var(--indus); }
+.btn-primary:hover { background: var(--apricot-dark); }
+.btn-dark { background: var(--indus); color: #fff; }
+.btn-ghost { background: transparent; border: 2px solid var(--line); color: var(--indus); }
+.btn-ghost:hover { border-color: var(--indus); }
+.top .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; min-height: 38px; }
+.btn-danger { background: transparent; color: var(--red); border: 2px solid #F1C9C6; }
+.btn-danger:hover { background: #FCEDEC; }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn[disabled] { opacity: .55; cursor: wait; }
+.link { background: none; border: 0; padding: 0; color: var(--indus); font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.card { background: var(--paper); border-radius: 20px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 1px 0 var(--line); }
+
+/* Login */
+.login { max-width: 420px; margin: 8vh auto 0; }
+.login h1 { font-size: 44px; margin-bottom: 6px; }
+.login p { color: var(--muted); margin: 0 0 20px; }
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field > label, .label { font-weight: 700; font-size: 15px; }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+.req { color: var(--red); }
+input[type=text], input[type=email], input[type=password], input[type=number], select, textarea {
+  width: 100%; background: var(--snow); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; }
+input:focus, select:focus, textarea:focus { border-color: var(--indus); outline: none; }
+textarea { min-height: 96px; resize: vertical; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.grid3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 16px; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* Package list */
+.list-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.list-head h1 { font-size: 48px; }
+.list-head p { margin: 4px 0 0; color: var(--muted); }
+.pkg-rows { display: flex; flex-direction: column; gap: 12px; }
+.pkg-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; background: var(--paper); border-radius: 18px; padding: 12px; box-shadow: 0 1px 0 var(--line); }
+.pkg-row .thumb { width: 120px; height: 84px; border-radius: 12px; background: #DDE7EA center/cover; }
+.pkg-row h3 { font-size: 26px; }
+.pkg-row .meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.pkg-row .price { font-weight: 800; color: var(--walnut); }
+.pkg-row .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: end; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle; font-family: var(--body); letter-spacing: 0; }
+.pill.on { background: #E2F3E8; color: var(--green); }
+.pill.off { background: #EEF1F2; color: var(--muted); }
+@media (max-width: 720px) {
+  .pkg-row { grid-template-columns: 84px 1fr; }
+  .pkg-row .thumb { width: 84px; height: 64px; }
+  .pkg-row .acts { grid-column: 1 / -1; justify-content: start; }
+}
+.empty { text-align: center; padding: 48px 20px; color: var(--muted); }
+
+/* Editor */
+.editor-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.editor-head h1 { font-size: 44px; flex: 1; }
+.section { margin-bottom: 18px; }
+.section > h2 { font-size: 28px; margin-bottom: 4px; }
+.section > .hint { display: block; margin-bottom: 14px; }
+.step { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--apricot); color: var(--indus); font-family: var(--body); font-size: 15px; margin-right: 8px; vertical-align: 4px; }
+
+.photo-pick { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; }
+.photo-preview { width: 220px; aspect-ratio: 4/3; border-radius: 14px; background: #DDE7EA center/cover; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 8px; }
+.photo-preview.has { color: transparent; }
+@media (max-width: 720px) { .photo-pick { grid-template-columns: 1fr; } .photo-preview { width: 100%; } }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; max-height: 220px; overflow: auto; padding: 4px; margin-top: 10px; border: 2px dashed var(--line); border-radius: 12px; }
+.gallery button { aspect-ratio: 4/3; border: 3px solid transparent; border-radius: 10px; background: center/cover; cursor: pointer; padding: 0; }
+.gallery button.sel { border-color: var(--apricot); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; background: var(--snow); border: 2px solid var(--line); border-radius: 12px; min-height: 52px; align-items: center; }
+.chips:focus-within { border-color: var(--indus); }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--indus); color: #fff; padding: 4px 6px 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.chip button { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; line-height: 1; padding: 0; }
+.chips input { flex: 1; min-width: 180px; border: 0 !important; background: transparent !important; min-height: 34px !important; padding: 4px !important; }
+.suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.suggest button { background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer; }
+.suggest button:hover { border-color: var(--indus); }
+
+.days { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.day { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: start; background: var(--snow); border-radius: 14px; padding: 10px; }
+.day .num { background: var(--apricot); font-weight: 800; text-align: center; border-radius: 999px; padding: 6px 0; font-size: 14px; margin-top: 8px; }
+.day .inputs { display: flex; flex-direction: column; gap: 8px; }
+.day input, .day textarea { background: var(--paper) !important; }
+.day textarea { min-height: 64px; }
+.day .tools { display: flex; flex-direction: column; gap: 4px; }
+.icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); cursor: pointer; font-size: 16px; line-height: 1; }
+.icon-btn:hover { border-color: var(--indus); }
+.icon-btn.del:hover { border-color: var(--red); color: var(--red); }
+@media (max-width: 560px) { .day { grid-template-columns: 1fr; } .day .num { width: 80px; margin: 0; } .day .tools { flex-direction: row; } }
+
+.tiers .tier { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+
+.switch { display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 700; }
+.switch input { width: 48px; height: 28px; appearance: none; background: #C9D5DA; border-radius: 999px; position: relative; cursor: pointer; transition: background .2s; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.switch input:checked { background: var(--green); }
+.switch input:checked::after { transform: translateX(20px); }
+
+.savebar { position: sticky; bottom: 0; background: rgba(243,246,247,.96); backdrop-filter: blur(8px); padding: 14px 0; display: flex; gap: 10px; justify-content: end; border-top: 1px solid var(--line); margin-top: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .who { display: none; }
+  .top { gap: 8px; padding: 10px 14px; }
+  .top .brand { font-size: 22px; }
+  .editor-head h1, .list-head h1 { font-size: 36px; }
+  .savebar { display: grid; grid-template-columns: 1fr 1fr; position: static; }
+  .savebar > span { display: none; }
+  .savebar #save-btn { grid-column: 1 / -1; order: -1; }
+  .savebar #delete-btn { order: 3; grid-column: 1 / -1; }
+}
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--indus); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; opacity: 0; transition: all .3s; z-index: 50; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { background: var(--red); }
+.notice { background: #FFF5E6; border: 1.5px solid #F7D9A8; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; font-size: 15px; }
+.notice.err { background: #FCEDEC; border-color: #F1C9C6; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Skardu<small>Admin panel</small></div>
+  <div class="spacer"></div>
+  <span class="who" id="who" hidden></span>
+  <a class="btn btn-ghost btn-sm" href="tours.html#packages" target="_blank" rel="noopener">View website</a>
+  <button class="btn btn-ghost btn-sm" id="logout" type="button" hidden>Sign out</button>
+</header>
+
+<main>
+  <!-- Sign in -->
+  <section id="view-login" hidden>
+    <form class="card login" id="login-form">
+      <h1>Owner sign in</h1>
+      <p>Sign in to add or change the tour packages shown on your website.</p>
+      <div class="notice err" id="login-error" hidden></div>
+      <div class="field"><label for="l-email">Email</label><input type="email" id="l-email" autocomplete="username" required></div>
+      <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Package list -->
+  <section id="view-list" hidden>
+    <div class="list-head">
+      <div><h1>Tour packages</h1><p>Everything here appears in “Signature packages” on the Tours page.</p></div>
+      <button class="btn btn-primary" id="add-btn" type="button">+ Add new package</button>
+    </div>
+    <div class="notice err" id="list-error" hidden></div>
+    <div class="pkg-rows" id="pkg-rows"></div>
+  </section>
+
+  <!-- Editor -->
+  <section id="view-edit" hidden>
+    <form id="pkg-form" novalidate>
+      <div class="editor-head">
+        <button class="btn btn-ghost btn-sm" type="button" data-back>← All packages</button>
+        <h1 id="edit-title">New package</h1>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">1</span>Basics</h2>
+        <span class="hint">The name and price customers see first.</span>
+        <div class="field"><label for="f-name">Package name <span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="e.g. Skardu &amp; Deosai Explorer" required></div>
+        <div class="grid3">
+          <div class="field"><label for="f-price">Total cost <span class="req">*</span> <span class="hint">as customers should see it</span></label>
+            <input type="text" id="f-price" placeholder="e.g. $650 or PKR 180,000" required></div>
+          <div class="field"><label for="f-duration">Duration</label>
+            <input type="text" id="f-duration" placeholder="e.g. 5 Days / 4 Nights"></div>
+          <div class="field"><label for="f-type">Type</label>
+            <input type="text" id="f-type" list="type-list" placeholder="e.g. Family Tour">
+            <datalist id="type-list"><option>Private Tour</option><option>Standard Tour</option><option>Deluxe Tour</option><option>Premium Tour</option><option>Family Tour</option><option>Honeymoon Tour</option><option>Group Tour</option><option>Trekking</option><option>Corporate Tour</option></datalist></div>
+        </div>
+        <div class="field"><label for="f-subtitle">Short tagline</label>
+          <input type="text" id="f-subtitle" placeholder="e.g. Lakes, deserts and the high plains"></div>
+        <div class="field"><label for="f-intro">Description</label>
+          <textarea id="f-intro" placeholder="Two or three sentences about who this trip is for and what makes it special."></textarea></div>
+        <details>
+          <summary class="label" style="cursor:pointer">More price options <span class="hint">(optional, e.g. per couple, per group of 4)</span></summary>
+          <div class="tiers" id="tiers" style="margin-top:12px"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="add-tier">+ Add price option</button>
+          <div class="field" style="margin-top:12px"><label for="f-ratenote">Note under prices</label>
+            <input type="text" id="f-ratenote" placeholder="e.g. Prices are per person, sharing a room."></div>
+        </details>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">2</span>Cover photo</h2>
+        <span class="hint">Upload a photo from your phone or computer, or choose one already on the website.</span>
+        <div class="photo-pick">
+          <div class="photo-preview" id="photo-preview">No photo yet</div>
+          <div>
+            <label class="btn btn-dark" style="width:max-content">
+              <input type="file" id="photo-file" accept="image/*" hidden>Upload a photo
+            </label>
+            <p class="hint" id="photo-status" style="margin:8px 0 0">Big photos are made smaller automatically.</p>
+            <div class="gallery" id="gallery" aria-label="Photos already on the website"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">3</span>Places you will visit</h2>
+        <span class="hint">Type a place and press Enter (or tap a suggestion). They show in this order.</span>
+        <div class="chips" id="chips"><input type="text" id="chip-input" placeholder="Type a place, then Enter" aria-label="Add a place"></div>
+        <div class="suggest" id="suggest"></div>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">4</span>Day-by-day itinerary</h2>
+        <span class="hint">One row per day. Use the arrows to reorder.</span>
+        <div class="days" id="days"></div>
+        <button class="btn btn-ghost" type="button" id="add-day">+ Add day</button>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">5</span>What’s included</h2>
+        <span class="hint">One item per line.</span>
+        <div class="grid2">
+          <div class="field"><label for="f-includes">Included</label><textarea id="f-includes" rows="6"></textarea></div>
+          <div class="field"><label for="f-excludes">Not included</label><textarea id="f-excludes" rows="6"></textarea></div>
+        </div>
+        <div class="field"><label for="f-notes">Important information <span class="hint">(optional)</span></label>
+          <textarea id="f-notes" placeholder="e.g. Deosai is open June to September only."></textarea></div>
+      </div>
+
+      <div class="card section">
+        <h2><span class="step">6</span>Publishing</h2>
+        <div class="grid2" style="align-items:center">
+          <label class="switch"><input type="checkbox" id="f-published" checked> Show on website</label>
+          <div class="field" style="margin:0"><label for="f-sort">Display order <span class="hint">(lower numbers show first)</span></label>
+            <input type="number" id="f-sort" value="100" step="10"></div>
+        </div>
+      </div>
+
+      <div class="savebar">
+        <button class="btn btn-danger" type="button" id="delete-btn" hidden>Delete package</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost" type="button" data-back>Cancel</button>
+        <button class="btn btn-primary" type="submit" id="save-btn">Save package</button>
+      </div>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
