@@ -271,14 +271,21 @@
     }
 
     const img = $("#hero-img"), copy = $(".hero-copy", hero), m1 = $(".m1", hero), m2 = $(".m2", hero), hint = $(".hero-hint");
+    const glow = $(".hero-glow", hero), shade = $(".hero-shade", hero);
+    // Fade the photo in only once it has downloaded and decoded, so the intro never stutters
+    const reveal = () => requestAnimationFrame(() => hero.classList.add("ready"));
+    const pic = new Image(); pic.src = "images/hero-main.jpg";
+    (pic.decode ? pic.decode() : Promise.reject()).then(reveal, () => { pic.complete ? reveal() : (pic.onload = pic.onerror = reveal); });
+    setTimeout(reveal, 2500);
     if (!img || reduceMotion) return;
     const touch = window.matchMedia("(pointer: coarse)").matches;
     let tx = 0, ty = 0, x = 0, y = 0, sp = 0, tsp = 0, running = false, visible = true;
+    let h = hero.offsetHeight || innerHeight, vw = innerWidth, vh = innerHeight;
+    addEventListener("resize", () => { h = hero.offsetHeight || innerHeight; vw = innerWidth; vh = innerHeight; start(); }, { passive: true });
 
-    const readScroll = () => { tsp = Math.max(0, Math.min(1.2, scrollY / (hero.offsetHeight || innerHeight))); };
+    const readScroll = () => { tsp = Math.max(0, Math.min(1.2, scrollY / h)); start(); };
     const frame = () => {
       x += (tx - x) * 0.07; y += (ty - y) * 0.07; sp += (tsp - sp) * 0.12;
-      const h = hero.offsetHeight;
       // Photo: slides against the mouse, tilts a little, and pushes forward (zooms) as you scroll
       img.style.transform = `translate3d(${(-x * 110).toFixed(1)}px, ${(-y * 70 - sp * h * 0.2).toFixed(1)}px, 0) scale(${(1.04 + sp * 0.3).toFixed(4)}) rotateY(${(x * 2.4).toFixed(2)}deg) rotateX(${(-y * 1.8).toFixed(2)}deg)`;
       // Text drifts the other way and fades out
@@ -287,10 +294,11 @@
       if (m1) m1.style.transform = `translate3d(${(x * -60).toFixed(1)}px, ${(-sp * h * 0.1).toFixed(1)}px, 0)`;
       if (m2) m2.style.transform = `translate3d(${(x * 90).toFixed(1)}px, ${(-sp * h * 0.28).toFixed(1)}px, 0)`;
       // Soft light on the peaks follows the pointer; the scene darkens as you scroll away
-      hero.style.setProperty("--gx", ((0.5 + x) * 100).toFixed(1) + "%");
-      hero.style.setProperty("--gy", ((0.4 + y) * 100).toFixed(1) + "%");
-      hero.style.setProperty("--sp", Math.min(sp, 1).toFixed(3));
-      if (visible) requestAnimationFrame(frame); else running = false;
+      if (glow) glow.style.transform = `translate3d(${((0.5 + x) * vw).toFixed(1)}px, ${((0.4 + y) * vh).toFixed(1)}px, 0)`;
+      if (shade) shade.style.opacity = (Math.min(sp, 1) * 0.7).toFixed(3);
+      // Rest when nothing is moving, instead of redrawing 60 times a second for nothing
+      const settled = Math.abs(tx - x) < 0.0005 && Math.abs(ty - y) < 0.0005 && Math.abs(tsp - sp) < 0.0005;
+      if (visible && !settled) requestAnimationFrame(frame); else running = false;
     };
     const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(hero);
@@ -300,9 +308,9 @@
     if (finePointer) {
       hero.addEventListener("pointermove", (e) => {
         const r = hero.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+        tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5; start();
       });
-      hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+      hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; start(); });
     }
 
     // Phones: tilt the device to look around (scroll works everywhere)
@@ -311,6 +319,7 @@
       if (e.gamma == null || e.beta == null) return;
       tx = Math.max(-0.5, Math.min(0.5, e.gamma / 45));
       ty = Math.max(-0.5, Math.min(0.5, (e.beta - 50) / 60));
+      start();
     };
     const listen = () => { addEventListener("deviceorientation", onOrient, { passive: true }); };
     document.body.classList.add("has-tilt");
