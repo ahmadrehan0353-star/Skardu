@@ -497,7 +497,31 @@
 
   /* ---------- Signature packages: small cards, full details in a pop-up ---------- */
   const pkgList = (items, cls) => `<ul class="${cls}">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const bookPackage = (p) => sendWhatsApp(`Assalam o Alaikum! I'm interested in the "${p.name}" (${p.duration}). Could you share available dates and confirm the Standard, Deluxe or Executive rate?`);
+  const bookPackage = (p) => sendWhatsApp(`Assalam o Alaikum! I'm interested in the "${p.name}"${p.duration ? ` (${p.duration})` : ""}. Could you share available dates and confirm the rate?`);
+  const pkgStops = (p) => (p.regions || []).flatMap((r) => r.stops || []);
+  const pkgWhere = (p) => { const s = pkgStops(p); return s.length ? s.slice(0, 4).join(" · ") + (s.length > 4 ? " · +" + (s.length - 4) + " more" : "") : (p.regions || []).map((r) => r.name).join(" · "); };
+
+  /* Packages come from the database the owner edits in admin.html; data.js is the backup if it can't be reached. */
+  async function loadPackages() {
+    if (typeof PACKAGES === "undefined" || !C.supabaseUrl || !C.supabaseKey) return;
+    if (!$("#package-list") && !$("#planner")) return;
+    try {
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(`${C.supabaseUrl}/rest/v1/packages?select=*&published=eq.true&order=sort.asc,created_at.asc`,
+        { headers: { apikey: C.supabaseKey }, signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(res.status);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return;
+      PACKAGES.splice(0, PACKAGES.length, ...rows.map((r) => ({
+        id: r.id, name: r.name, subtitle: r.subtitle || "", duration: r.duration || "", type: r.type || "",
+        image: r.image || "images/hero-main.jpg", intro: r.intro || "",
+        regions: r.regions || [], itinerary: r.itinerary || [], includes: r.includes || [], excludes: r.excludes || [],
+        tiers: (r.tiers && r.tiers.length) ? r.tiers : [{ name: r.name, price: "On request" }],
+        rateNote: r.rate_note || "", notes: r.notes || []
+      })));
+    } catch (e) { /* keep the packages from data.js */ }
+  }
   let pkgModal;
   function openPackage(p) {
     if (!pkgModal) {
@@ -521,11 +545,15 @@
           <h4>Destinations &amp; attractions</h4>
           ${p.regions.map((r) => `<div class="pkg-region"><b>${esc(r.name)}</b><ul class="route">${r.stops.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("")}
         </div>
+        ${(p.itinerary || []).length ? `<div class="pkg-section">
+          <h4>Day-by-day itinerary</h4>
+          <ol class="pkg-itinerary">${p.itinerary.map((d, i) => `<li><span class="pkg-day">Day ${i + 1}</span><div><b>${esc(d.title || "")}</b>${d.text ? `<p>${esc(d.text)}</p>` : ""}</div></li>`).join("")}</ol>
+        </div>` : ""}
         <div class="pkg-section pkg-cols">
           <div><h4>Services included</h4>${pkgList(p.includes, "tick")}</div>
           <div><h4>Not included</h4>${pkgList(p.excludes, "cross")}</div>
         </div>
-        ${p.notes.length ? `<div class="pkg-important"><h4>Important information</h4>${pkgList(p.notes, "pkg-notes")}</div>` : ""}
+        ${(p.notes || []).length ? `<div class="pkg-important"><h4>Important information</h4>${pkgList(p.notes, "pkg-notes")}</div>` : ""}
         <div class="actions">
           <button class="btn btn-primary" type="button" data-act="wa">${I.whatsapp}Book on WhatsApp</button>
           <a class="btn btn-ghost" href="plan.html?tour=${p.id}">Plan with this package</a>
@@ -543,7 +571,7 @@
         <div class="pkg-img" style="${bg(p.image)}"><span class="days">${esc(p.duration)}</span><span class="pkg-badge">Private tour</span></div>
         <div class="pkg-card-body">
           <h3>${esc(p.name)}</h3>
-          <p class="pkg-where">${p.regions.map((r) => esc(r.name)).join(" · ")}</p>
+          <p class="pkg-where">${esc(pkgWhere(p))}</p>
           <p class="pkg-incl">Prado, fuel, driver, hotels &amp; breakfast included</p>
           <div class="pkg-from"><span>From</span> <b>${esc(p.tiers[0].price)}</b></div>
           <div class="actions">
@@ -851,18 +879,17 @@
     initMoodFilter();
     initQuiz();
     initTours();
-    initPackages();
     initRing();
     initSeasons();
     initMonths();
     initFacts();
     initGallery();
-    initPlanner();
     initContactForm();
     initTotals();
     initCounters();
     initParallax();
     initRipple();
     observeReveals();
+    loadPackages().then(() => { initPackages(); initPlanner(); });
   });
 })();

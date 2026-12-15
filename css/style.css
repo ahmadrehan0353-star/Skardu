@@ -551,6 +551,11 @@ html { overflow-x: clip; } body { overflow-x: clip; }
 .pkg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .pkg-region { margin-bottom: 12px; }
 .pkg-region b { display: block; margin-bottom: 6px; }
+.pkg-itinerary { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.pkg-itinerary li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pkg-itinerary li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pkg-day { background: var(--apricot); color: var(--indus); font-weight: 800; font-size: 13px; text-align: center; padding: 4px 0; border-radius: 999px; }
+.pkg-itinerary p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
 .pkg-rates { width: 100%; border-collapse: collapse; }
 .pkg-rates th, .pkg-rates td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
 .pkg-rates td { text-align: right; font-family: var(--display); font-weight: 800; font-size: 26px; white-space: nowrap; }

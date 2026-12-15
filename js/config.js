@@ -23,5 +23,10 @@ const SITE_CONFIG = {
 
   // Social links
   facebook: "https://www.facebook.com/share/19qvBKMefR/",
-  instagram: "https://www.instagram.com/skardutrevelersandtours?mdxt=Z2xiemZha21waHR4"
+  instagram: "https://www.instagram.com/skardutrevelersandtours?mdxt=Z2xiemZha21waHR4",
+
+  // Packages database (managed from admin.html). The key below is the public
+  // "publishable" key: it is safe to be in the page. Only the owner's login can change packages.
+  supabaseUrl: "https://cwppsdjnquyyzdroauhn.supabase.co",
+  supabaseKey: "sb_publishable_ML9RG_RwP7qMB7a2gxOs5w_Ltwxfzrg"
 };
